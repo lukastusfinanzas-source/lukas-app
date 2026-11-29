@@ -1,0 +1,103 @@
+# Arma la app de Lukas para Android (.apk firmado) y para iPhone (.ipa sin
+# firmar) cada vez que subes cambios, y las publica en "Releases".
+name: Apps de Lukas
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android (APK)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Instalar Capacitor
+        run: npm ci
+      - name: Copiar Lukas dentro de la app
+        run: npx cap sync android
+      - name: Revisar la firma
+        env:
+          ARCHIVO: ${{ secrets.LUKAS_FIRMA_ARCHIVO }}
+          CLAVE: ${{ secrets.LUKAS_FIRMA_CLAVE }}
+        run: |
+          if [ -z "$ARCHIVO" ] || [ -z "$CLAVE" ]; then
+            echo "::error::Faltan los secretos LUKAS_FIRMA_ARCHIVO y LUKAS_FIRMA_CLAVE."
+            exit 1
+          fi
+          echo "$ARCHIVO" | base64 -d > "$RUNNER_TEMP/lukas.jks"
+      - name: Compilar el APK
+        working-directory: android
+        env:
+          CLAVE: ${{ secrets.LUKAS_FIRMA_CLAVE }}
+          LUKAS_BUILD: ${{ github.run_number }}
+        run: |
+          export LUKAS_VERSION="$(node -p "require('../version.json').numero").${{ github.run_number }}"
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/lukas.jks" \
+            -Pandroid.injected.signing.store.password="$CLAVE" \
+            -Pandroid.injected.signing.key.alias=lukas \
+            -Pandroid.injected.signing.key.password="$CLAVE"
+          cp app/build/outputs/apk/release/app-release.apk ../lukas.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lukas-android
+          path: lukas.apk
+
+  iphone:
+    name: iPhone (IPA)
+    runs-on: macos-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Usar el Xcode más nuevo
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)" && xcodebuild -version
+      - name: Instalar Capacitor
+        run: npm ci
+      - name: Copiar Lukas dentro de la app
+        run: npx cap sync ios
+      - name: Compilar sin firmar
+        run: |
+          VER="$(node -p "require('./version.json').numero")"
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            MARKETING_VERSION="$VER.${{ github.run_number }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry lukas-iphone.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lukas-iphone
+          path: lukas-iphone.ipa
+
+  publicar:
+    name: Publicar la versión
+    needs: [android, iphone]
+    if: ${{ always() && needs.android.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: salida
+      - name: Crear la versión en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER="$(node -p "require('./version.json').nombre")"
