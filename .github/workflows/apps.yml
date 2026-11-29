@@ -101,3 +101,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VER="$(node -p "require('./version.json').nombre")"
+          ARCHIVOS="salida/lukas-android/lukas.apk"
+          [ -f salida/lukas-iphone/lukas-iphone.ipa ] && ARCHIVOS="$ARCHIVOS salida/lukas-iphone/lukas-iphone.ipa"
+          gh release create "app-${{ github.run_number }}" $ARCHIVOS \
+            --title "Lukas · $VER (n.º ${{ github.run_number }})" \
+            --notes "Android: descarga lukas.apk y ábrelo en el teléfono. iPhone: lukas-iphone.ipa se instala con Sideloadly o AltStore." \
+            --latest
