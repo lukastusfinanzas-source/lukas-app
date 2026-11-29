@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lukas</string>
+    <string name="title_activity_main">Lukas</string>
+    <string name="package_name">cl.lukasfinanzas.app</string>
+    <string name="custom_url_scheme">cl.lukasfinanzas.app</string>
+</resources>
