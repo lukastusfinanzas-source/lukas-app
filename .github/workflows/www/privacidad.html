@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacidad · Lukas</title>
+<style>
+  :root{
+    --fondo:#0d1512; --carta:#121d19; --borde:#1e302a;
+    --texto:#e6f2ec; --suave:#9db5aa; --verde:#35d68f;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --fondo:#f4f8f6; --carta:#fff; --borde:#dfe9e4;
+           --texto:#132019; --suave:#5d7268; --verde:#15996a; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--fondo); color:var(--texto);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+    padding:32px 20px 64px;
+  }
+  .caja{max-width:720px;margin:0 auto}
+  .marca{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+  .punto{width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(145deg,var(--verde),#0e7a54);
+    box-shadow:0 6px 18px -8px var(--verde)}
+  .marca b{font-size:19px;letter-spacing:-.2px}
+  h1{font-size:28px;line-height:1.2;letter-spacing:-.5px;margin:0 0 6px}
+  .fecha{color:var(--suave);font-size:14px;margin:0 0 28px}
+  section{background:var(--carta);border:1px solid var(--borde);
+    border-radius:18px;padding:20px 22px;margin:0 0 14px}
+  h2{font-size:17px;margin:0 0 8px;letter-spacing:-.2px}
+  p{margin:0 0 10px}
+  p:last-child{margin-bottom:0}
+  ul{margin:0;padding-left:20px}
+  li{margin-bottom:6px}
+  .destacado{border-color:color-mix(in srgb,var(--verde) 45%,var(--borde));
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--verde) 18%,transparent)}
+  a{color:var(--verde)}
+  footer{color:var(--suave);font-size:14px;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="caja">
+
+  <div class="marca"><div class="punto"></div><b>Lukas</b></div>
+
+  <h1>Política de privacidad</h1>
+  <p class="fecha">Última actualización: 10 de noviembre de 2026</p>
+
+  <section>
+    <h2>Qué es Lukas</h2>
+    <p>Lukas es una aplicación personal de finanzas. Te permite anotar tus ingresos, gastos, cuentas y suscripciones, y ver cómo se mueve tu plata mes a mes. La usas con una cuenta propia y tus datos son tuyos.</p>
+  </section>
+
+  <section>
+    <h2>Qué datos guardamos</h2>
+    <ul>
+      <li>Tu correo electrónico y tu contraseña cifrada, para que puedas entrar a tu cuenta.</li>
+      <li>La información financiera que tú escribes dentro de la aplicación.</li>
+      <li>Si conectas tu correo, el permiso que Google entrega para leerlo.</li>
+    </ul>
+    <p>Todo se guarda en Supabase, el servicio de base de datos que usa Lukas, y queda separado por usuario: nadie más que tú puede ver tus datos.</p>
+  </section>
+
+  <section class="destacado">
+    <h2>Conexión con Gmail</h2>
+    <p>Conectar el correo es opcional. Si decides hacerlo, Lukas te manda a la pantalla de Google para que autorices el acceso. Nunca te pedimos ni guardamos la contraseña de tu correo.</p>
+    <p>El único permiso que solicitamos es <b>gmail.readonly</b>, que permite leer. No podemos escribir, enviar, borrar ni modificar nada en tu correo.</p>
+    <p>Con ese permiso buscamos únicamente mensajes de los últimos treinta días que parezcan comprobantes de pago, boletas o cobros. De esos mensajes leemos el remitente, el asunto, la fecha y el texto, para proponerte movimientos que puedes aceptar o descartar. No leemos ni almacenamos el resto de tu bandeja.</p>
+    <p>El permiso de Google queda guardado en el servidor, en una tabla que el navegador no puede consultar, y se usa solo cuando tú aprietas Revisar.</p>
+  </section>
+
+  <section>
+    <h2>Uso limitado de los datos de Google</h2>
+    <p>El uso que Lukas hace de la información recibida de las API de Google se ajusta a la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de Datos de Usuario de los Servicios de API de Google</a>, incluidos sus requisitos de Uso Limitado. En concreto: no vendemos esos datos, no los compartimos con terceros, no los usamos para publicidad y ninguna persona los lee, salvo cuando sea necesario por seguridad o por obligación legal.</p>
+  </section>
+
+  <section>
+    <h2>Inteligencia artificial</h2>
+    <p>Lukas puede usar un modelo de inteligencia artificial para interpretar boletas y correos. Esa conexión la configuras tú con tu propia llave, y el texto enviado se limita a lo necesario para entender el movimiento.</p>
+  </section>
+
+  <section>
+    <h2>Cómo retirar el permiso</h2>
+    <p>Puedes desconectar tu correo en cualquier momento desde Ajustes, en la sección de conexiones. Al hacerlo, el permiso se revoca en Google y se borra de la base de datos.</p>
+    <p>También puedes retirarlo directamente desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">la página de permisos de tu cuenta de Google</a>.</p>
+  </section>
+
+  <section>
+    <h2>Borrar tu cuenta</h2>
+    <p>Si quieres eliminar tu cuenta y todo lo que guardamos de ti, escríbenos y lo hacemos. También puedes exportar tus datos antes, desde Ajustes.</p>
+  </section>
+
+  <section>
+    <h2>Contacto</h2>
+    <p>Para cualquier duda sobre privacidad: <a href="mailto:lukasteayuda@gmail.com">lukasteayuda@gmail.com</a></p>
+  </section>
+
+  <footer>Lukas · <a href="/">Volver a la aplicación</a></footer>
+
+</div>
+</body>
+</html>

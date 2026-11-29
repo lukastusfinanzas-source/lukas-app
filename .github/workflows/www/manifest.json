@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Lukas — finanzas personales",
+  "short_name": "Lukas",
+  "description": "Tus ingresos, tus gastos y tus deudas en un solo lugar, con Luka.",
+  "start_url": "/?origen=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f6f5f1",
+  "theme_color": "#1f6f5c",
+  "lang": "es-CL",
+  "dir": "ltr",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "insignia-96.png", "sizes": "96x96", "type": "image/png", "purpose": "monochrome" }
+  ],
+  "screenshots": [
+    { "src": "muestras/telefono.webp", "type": "image/webp", "sizes": "780x1570", "form_factor": "narrow", "label": "El panel de Lukas en el teléfono" }
+  ]
+}

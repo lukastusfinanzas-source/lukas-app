@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Descargar Lukas — en tu teléfono o en la web</title>
+<meta name="description" content="Instala Lukas en tu iPhone o Android, con notificaciones y su propio ícono, o úsala desde el navegador sin instalar nada.">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lukas">
+<style>
+:root{--bg:#f6f5f1;--surface:#fff;--surface-2:#f0efe9;--ink:#1b1f1d;--ink-2:#44463f;--ink-3:#6b6a62;--line:#e4e2da;
+  --accent:#2a9d80;--accent-fondo:#1f7a63;--accent-ink:#fff;--suave:#e3f5ee}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--surface:#1b1c1a;--surface-2:#242522;--ink:#f1f0ea;--ink-2:#cfcdc4;
+  --ink-3:#a19f95;--line:#2f302c;--accent:#3cc3a0;--accent-fondo:#2a9d80;--suave:#16302a}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header{max-width:1040px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.marca img{width:36px;height:36px;border-radius:10px}
+.enlace{font-size:14px;font-weight:600;text-decoration:none;padding:10px 12px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center}
+.enlace:hover{background:var(--surface-2)}
+main{max-width:1040px;margin:0 auto;padding:10px 20px 60px}
+.aviso-act{display:none;margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--suave);color:var(--ink);font-size:15px;line-height:1.5}
+.aviso-act.ver{display:block}
+.heroe{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;padding:20px 0 8px}
+.heroe img{width:132px;height:auto;justify-self:start}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.04;letter-spacing:-1.4px;margin:6px 0 10px}
+.lema{font-size:17px;color:var(--ink-2);line-height:1.55;margin:0;max-width:560px}
+@media (min-width:820px){.heroe{grid-template-columns:1fr auto}.heroe img{width:190px;order:2}}
+.opciones{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
+@media (min-width:820px){.opciones{grid-template-columns:1.25fr 1fr}}
+.op{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;position:relative;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -24px rgba(0,0,0,.22)}
+.op.destacada{border:2px solid var(--accent)}
+.op .etq{position:absolute;top:-12px;left:22px;background:var(--accent-fondo);color:var(--accent-ink);font-size:12px;font-weight:700;
+  padding:5px 11px;border-radius:999px;letter-spacing:.2px}
+.op h2{font-size:23px;letter-spacing:-.5px;margin:2px 0 6px}
+.op>p{color:var(--ink-2);line-height:1.55;margin:0 0 16px;font-size:15px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:16px;border:0;cursor:pointer;
+  font:inherit;font-size:16px;font-weight:650;text-decoration:none;background:var(--accent-fondo);color:var(--accent-ink);
+  box-shadow:0 12px 26px -12px rgba(31,122,99,.7);transition:transform .15s,filter .15s}
+.boton:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.boton:active{transform:scale(.98)}
+.boton.sec{background:var(--surface-2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.boton svg{width:20px;height:20px}
+.boton[hidden],[hidden]{display:none!important}
+.pasos{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:12px;counter-reset:p}
+.pasos li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px;line-height:1.5;counter-increment:p}
+.pasos li:before{content:counter(p);flex:0 0 30px;height:30px;border-radius:50%;background:var(--suave);color:var(--accent-fondo);
+  font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+@media (prefers-color-scheme:dark){.pasos li:before{color:var(--accent)}}
+.pasos .ico{display:inline-flex;vertical-align:-5px;width:22px;height:22px;color:var(--accent)}
+.pasos .ico svg{width:22px;height:22px}
+.qr{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.qr .codigo{width:168px;height:168px;padding:10px;background:#fff;border-radius:18px;border:1px solid var(--line);flex:0 0 168px}
+.qr .codigo svg{width:100%;height:100%;display:block}
+.qr p{margin:0;color:var(--ink-2);line-height:1.5;font-size:15px;max-width:300px}
+.otras{margin-top:18px;font-size:14px;color:var(--ink-3)}
+.otras button{margin-left:6px;font:inherit;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;padding:8px 4px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.chica{font-size:13.5px;color:var(--ink-3);margin-top:14px;line-height:1.5}
+.incluye{margin-top:44px}
+.incluye h2{font-size:24px;letter-spacing:-.5px;margin:0 0 14px}
+.rejilla{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){.rejilla{grid-template-columns:1fr 1fr}}
+.cosa{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.cosa .ico{width:40px;height:40px;border-radius:12px;background:var(--suave);color:var(--accent-fondo);display:flex;align-items:center;justify-content:center;flex:0 0 40px}
+@media (prefers-color-scheme:dark){.cosa .ico{color:var(--accent)}}
+.cosa .ico svg{width:21px;height:21px}
+.cosa b{display:block;margin-bottom:2px}
+.cosa span{color:var(--ink-2);font-size:14.5px;line-height:1.5}
+footer{text-align:center;color:var(--ink-3);font-size:13px;padding:0 20px max(30px,env(safe-area-inset-bottom))}
+footer a{color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){
+  .op,.heroe>*{animation:sube .6s cubic-bezier(.2,.8,.3,1) both}
+  .op:nth-child(2){animation-delay:.08s}
+  @keyframes sube{from{opacity:0;transform:translateY(16px)}}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="./"><img src="icono-192.png" alt="">Lukas</a>
+  <a class="enlace" href="./">Abrir la versión web</a>
+</header>
+<main>
+  <div class="aviso-act" id="aviso-act" role="status"><b>Hay una versión nueva de Lukas.</b> Instálala de nuevo con los pasos de abajo: tus datos siguen guardados en tu cuenta.</div>
+
+  <section class="heroe">
+    <img src="muestras/luka-saluda.webp" alt="" width="190" height="190">
+    <div>
+      <h1>Lleva a Lukas contigo</h1>
+      <p class="lema">Instálala en tu teléfono para abrirla con un toque, recibir los avisos de Luka y usarla aunque no tengas señal. O úsala en el navegador, sin instalar nada.</p>
+    </div>
+  </section>
+
+  <div class="opciones">
+    <section class="op destacada" id="op-app" aria-labelledby="t-app">
+      <span class="etq">Recomendada</span>
+      <h2 id="t-app">App para el teléfono</h2>
+      <p id="app-intro">Con su ícono en la pantalla de inicio y notificaciones.</p>
+
+      <!-- ya instalada -->
+      <div data-caso="instalada" hidden>
+        <p style="margin:0 0 14px;color:var(--ink-2)">Ya estás usando la app de Lukas.</p>
+        <a class="boton" href="./">Abrir Lukas</a>
+      </div>
+
+      <!-- Android -->
+      <div data-caso="android" hidden>
+        <div id="apk-nativa" hidden>
+          <a class="boton" id="apk-enlace" href="descargas/lukas.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19.5h14"/></svg>
+            Descargar la app para Android</a>
+          <p class="chica">Es la app completa, con todo adentro: abre al tiro y funciona sin internet. Al abrir el archivo, Android te pide permitir instalar apps de esta fuente: acéptalo solo para Lukas.</p>
+          <p class="chica" style="margin-top:14px"><b>¿Prefieres no instalar un archivo?</b> También puedes agregarla desde Chrome:</p>
+        </div>
+        <button class="boton" id="instalar-android" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19.5h14"/></svg>
+          Instalar Lukas</button>
+        <ol class="pasos" id="pasos-android">
+          <li><span>Abre esta página en <b>Chrome</b>.</span></li>
+          <li><span>Toca el menú <span class="ico" aria-label="tres puntos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> arriba a la derecha.</span></li>
+          <li><span>Elige <b>Instalar app</b> (o <b>Agregar a la pantalla principal</b>) y confirma.</span></li>
+        </ol>
+      </div>
+
+      <!-- iPhone -->
+      <div data-caso="ios" hidden>
+        <p class="chica" id="ios-no-safari" hidden style="margin-top:0">Si no ves estas opciones, abre esta página en <b>Safari</b>.</p>
+        <ol class="pasos">
+          <li><span>Toca <b>Compartir</b> <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M7 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1"/></svg></span> en la barra de Safari.</span></li>
+          <li><span>Baja y elige <b>Agregar a inicio</b> <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>.</span></li>
+          <li><span>Toca <b>Agregar</b>. Lukas queda en tu pantalla de inicio como cualquier app.</span></li>
+          <li><span>Ábrela desde ese ícono y, en <b>Ajustes → Conexiones</b>, prende las notificaciones.</span></li>
+        </ol>
+        <p class="chica">Las notificaciones funcionan en iPhone con iOS 16.4 o más nuevo.</p>
+        <p class="chica" id="ipa-nativa" hidden><b>¿Usas Sideloadly o AltStore?</b> <a id="ipa-enlace" href="#">Descarga la app nativa para iPhone (.ipa)</a>. Se instala con tu ID de Apple; con una cuenta gratuita hay que renovarla cada 7 días.</p>
+      </div>
+
+      <!-- Computador -->
+      <div data-caso="escritorio" hidden>
+        <div class="qr">
+          <div class="codigo" role="img" aria-label="Código QR para abrir esta página en el teléfono"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h35v35H0z"/><path stroke="#000000" d="M1 1.5h7m2 0h1m3 0h1m3 0h3m3 0h1m2 0h7M1 2.5h1m5 0h1m3 0h2m1 0h5m2 0h2m4 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m1 0h6m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m6 0h1m2 0h1m2 0h1m1 0h1M1 9.5h1m1 0h5m3 0h1m2 0h5m2 0h1m1 0h2m2 0h5M1 10.5h1m3 0h2m2 0h2m1 0h2m3 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1M1 11.5h1m1 0h1m1 0h1m1 0h1m1 0h1m6 0h1m2 0h1m1 0h3m5 0h1m1 0h1M1 12.5h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m4 0h1m2 0h2m2 0h3M3 13.5h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m3 0h1m1 0h2m1 0h3M1 14.5h5m3 0h3m2 0h5m2 0h1m2 0h4m2 0h1m1 0h2M1 15.5h2m1 0h1m2 0h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m1 0h1M1 16.5h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h10m1 0h2M1 17.5h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1M1 18.5h2m1 0h1m3 0h1m2 0h3m3 0h5m2 0h1m2 0h2m1 0h4M3 19.5h3m1 0h2m2 0h1m1 0h6m3 0h2m4 0h2m1 0h2M1 20.5h2m2 0h2m1 0h2m1 0h1m4 0h1m1 0h3m1 0h4m1 0h5M2 21.5h1m2 0h3m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3M1 22.5h1m1 0h2m1 0h1m4 0h2m1 0h1m1 0h1m2 0h1m4 0h1m2 0h1m2 0h2m1 0h1M1 23.5h1m1 0h6m4 0h1m1 0h3m3 0h1m1 0h1m2 0h2m1 0h1m1 0h2M1 24.5h1m3 0h1m3 0h1m2 0h1m1 0h3m5 0h1m2 0h1m2 0h1m1 0h2M1 25.5h1m1 0h1m3 0h2m3 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h5M9 26.5h1m2 0h1m1 0h1m2 0h1m2 0h2m3 0h1m3 0h1m1 0h3M1 27.5h7m2 0h2m2 0h3m2 0h1m2 0h4m1 0h1m1 0h1m1 0h2M1 28.5h1m5 0h1m1 0h3m2 0h1m1 0h2m2 0h3m1 0h2m3 0h4M1 29.5h1m1 0h3m1 0h1m1 0h1m1 0h2m6 0h2m1 0h1m2 0h6M1 30.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m3 0h2m1 0h3m2 0h5M1 31.5h1m1 0h3m1 0h1m1 0h1m1 0h2m7 0h1m1 0h1m1 0h5m1 0h2M1 32.5h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h5m2 0h1m2 0h3M1 33.5h7m1 0h1m1 0h2m5 0h1m1 0h1m2 0h6m1 0h1m1 0h1"/></svg>
+</div>
+          <p>Apunta la cámara de tu teléfono a este código y sigue los pasos que aparecen ahí.</p>
+        </div>
+        <button class="boton sec" id="instalar-pc" style="margin-top:18px" hidden>Instalar también en este computador</button>
+      </div>
+
+      <div class="otras" id="otras">¿Es para otro teléfono?
+        <button type="button" data-ver="ios">Ver pasos para iPhone</button>
+        <button type="button" data-ver="android">Ver pasos para Android</button>
+      </div>
+    </section>
+
+    <section class="op" aria-labelledby="t-web">
+      <h2 id="t-web">Versión web</h2>
+      <p>Funciona en cualquier navegador, en el teléfono o en el computador. Sin instalar nada: entras con tu correo y tu contraseña y ves lo mismo que en la app.</p>
+      <a class="boton sec" href="./">Abrir Lukas en el navegador</a>
+      <p class="chica">Tus datos se guardan en tu cuenta, así que puedes usar la app y la web a la vez.</p>
+    </section>
+  </div>
+
+  <section class="incluye" aria-labelledby="t-incluye">
+    <h2 id="t-incluye">Lo que trae la app</h2>
+    <div class="rejilla">
+      <div class="cosa"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2H5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>
+        <div><b>Avisos de Luka</b><span>Te avisa de novedades y cuando hay una versión nueva, aunque tengas Lukas cerrada.</span></div></div>
+      <div class="cosa"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <div><b>Tu correo y Luka, igual que siempre</b><span>La lectura de comprobantes del correo y las conversaciones con Luka funcionan en la app como en la web.</span></div></div>
+      <div class="cosa"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 9.5a14 14 0 0 1 19 0"/><path d="M5.5 13a9.5 9.5 0 0 1 13 0"/><path d="M4 4l16 16"/></svg></span>
+        <div><b>Abre sin señal</b><span>Guarda una copia para abrir al instante. Lo que anotes se sube a tu cuenta apenas vuelva la conexión.</span></div></div>
+      <div class="cosa"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></span>
+        <div><b>Se actualiza sola</b><span>Cada mejora llega la próxima vez que la abres. No ocupa espacio como una app de la tienda.</span></div></div>
+    </div>
+  </section>
+</main>
+<footer>Lukas · <a href="./">Versión web</a> · <a href="privacidad.html">Privacidad</a></footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var instalada = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  var caso = instalada ? "instalada" : ios ? "ios" : android ? "android" : "escritorio";
+  function mostrar(c){
+    document.querySelectorAll("[data-caso]").forEach(function(el){ el.hidden = el.getAttribute("data-caso") !== c; });
+    document.documentElement.setAttribute("data-caso", c);
+    var otras = document.getElementById("otras");
+    otras.hidden = (c === "instalada");
+    otras.querySelectorAll("[data-ver]").forEach(function(b){ b.hidden = b.getAttribute("data-ver") === c; });
+    document.getElementById("app-intro").textContent =
+      c === "ios" ? "En el iPhone se instala desde Safari, en tres toques." :
+      c === "android" ? "En Android se instala en un toque, sin pasar por la tienda." :
+      c === "escritorio" ? "Ábrela en tu teléfono para instalarla." : "Con su ícono en la pantalla de inicio y notificaciones.";
+  }
+  mostrar(caso);
+  document.getElementById("otras").addEventListener("click", function(e){
+    var b = e.target.closest("[data-ver]"); if (b) mostrar(b.getAttribute("data-ver"));
+  });
+  if (ios && /CriOS|FxiOS|EdgiOS|GSA\//.test(ua)) document.getElementById("ios-no-safari").hidden = false;
+  if (/desde=actualizar/.test(location.search)) document.getElementById("aviso-act").classList.add("ver");
+
+  /* Android y computador: el navegador ofrece instalar con un botón */
+  var pedido = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); pedido = e;
+    document.getElementById("instalar-android").hidden = false;
+    document.getElementById("instalar-pc").hidden = false;
+    document.getElementById("pasos-android").hidden = true;
+  });
+  function instalar(){
+    if (!pedido) return;
+    pedido.prompt();
+    pedido.userChoice.then(function(r){
+      if (r && r.outcome === "accepted") mostrar("instalada");
+      pedido = null;
+    });
+  }
+  document.getElementById("instalar-android").addEventListener("click", instalar);
+  document.getElementById("instalar-pc").addEventListener("click", instalar);
+  window.addEventListener("appinstalled", function(){ mostrar("instalada"); });
+
+  /* la app nativa: el archivo que arma GitHub (config.js dice dónde está) o,
+     si subiste un .apk a la carpeta descargas, ése */
+  var apps = window.LUKAS_APPS || {};
+  var util = function(u){ return u && /^https:\/\//.test(u) && !/TU-USUARIO/.test(u); };
+  if (util(apps.android)) {
+    document.getElementById("apk-enlace").href = apps.android;
+    document.getElementById("apk-nativa").hidden = false;
+  } else {
+    fetch("descargas/lukas.apk", { method: "HEAD", cache: "no-store" }).then(function(r){
+      var tipo = r.headers.get("content-type") || "";
+      if (r.ok && !/text\/html/.test(tipo)) document.getElementById("apk-nativa").hidden = false;
+    }).catch(function(){});
+  }
+  if (util(apps.iphone)) {
+    document.getElementById("ipa-enlace").href = apps.iphone;
+    document.getElementById("ipa-nativa").hidden = false;
+  }
+
+  try{
+    if ("serviceWorker" in navigator && !(navigator.webdriver && !localStorage.getItem("lukas.sw-pruebas")))
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
